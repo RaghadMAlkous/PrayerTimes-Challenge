@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&family=Changa:wght@200..800&family=El+Messiri:wght@400..700&family=Marhey:wght@300..700&family=Tajawal:wght@200;300;400;500;700;800;900&family=Work+Sans:ital,wght@0,355;1,355&display=swap"
+        rel="stylesheet">
+
+    <link rel="icon" type="image/jpeg" href="Mosque.jpeg">
+
+    <title>مواقيت الصلاة</title>
+
+    <style>
+        select {
+            font-family: Tajawal;
+            width: 300px;
+            height: 40px;
+            font-size: 22px;
+            background-color: transparent;
+            /* استخدام شفاف بدلًا من none */
+            color: white;
+            border: 1px solid white;
+            border-radius: 20px;
+            text-align: center;
+            direction: rtl;
+            padding: 5px;
+            cursor: pointer;
+            position: relative;
+            /* ضمان عرض القائمة فوق باقي العناصر */
+            z-index: 10;
+            /* رفع مستوى الظهور عند الفتح */
+        }
+
+        /* عند فتح القائمة، اجعل الخيارات تظهر بشكل واضح */
+        select option {
+            background-color: white;
+            color: black;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        /* عند التركيز، لا يتم تغيير الخلفية */
+        select:focus {
+            background-color: none;
+            outline: none;
+        }
+
+        body {
+            overflow: visible !important;
+            font-family: "Tajawal", sans-serif;
+            background: linear-gradient(45deg, #240165, #05001c);
+        }
+
+        #city-name {
+            font-weight: 400;
+            font-size: 100px;
+            color: white;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            margin: 0px;
+        }
+
+        .card {
+            width: 12%;
+            height: 95%;
+            background-color: white;
+            font-size: 20px;
+            box-shadow: 0px 10px 5px rgba(0, 0, 0, 30);
+        }
+
+        .header {
+            background: linear-gradient(45deg, #5709ee, #7a37bf);
+            color: white;
+
+        }
+
+        .header h1 {
+            font-weight: 400;
+            padding: 5px;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .time {
+            font-size: 60px;
+        }
+
+        #current-time {
+            position: absolute;
+
+            top: 120px;
+            left: 35px;
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            background: rgba(0, 0, 0, 0.3);
+            /* خلفية شفافة */
+            padding: 5px 15px;
+            border-radius: 10px;
+
+        }
+    </style>
+</head>
+
+<body style="direction: rtl;">
+    <div style="height: 100vh;">
+        <!-- CITY NAME + DATE -->
+        <div style="margin-top: 90px;">
+            <!-- CITY NAME -->
+            <div style="color: white; margin-right: 40px;">
+                <h1 id="city-name">دمشق</h1>
+                <h6 style=" font-size: 40px; font-weight: 200;" id="date">الجمعة 24 نوفمبر</h6>
+            </div>
+            <!--// CITY NAME //-->
+            <h2 id="current-time"></h2>
+
+            <hr style="margin: 0px 50px; border-color: #5200e1;" />
+        </div>
+        <!--// CITY NAME + DATE //-->
+
+        <!-- PRAYER TIMINGS -->
+        <div class="center" style="height:270px; margin-top: 0px; justify-content: space-around; ">
+            <!-- CARD 1-->
+            <div class="card">
+                <div class="header">
+                    <h1>الفجر</h1>
+                </div>
+
+                <div class="body center" style="height: 80%;">
+                    <h1 class="time" id="fajr-time"></h1>
+                </div>
+            </div>
+            <!--// CARD //-->
+
+            <!-- CARD 2-->
+            <div class="card">
+                <div class="header">
+                    <h1>الشروق</h1>
+                </div>
+
+                <div class="body center" style="height: 80%;">
+                    <h1 class="time" id="sunrise-time"></h1>
+                </div>
+            </div>
+            <!--// CARD //-->
+
+            <!-- CARD 3-->
+            <div class="card">
+                <div class="header">
+                    <h1>الظهر</h1>
+                </div>
+
+                <div class="body center" style="height: 80%;">
+                    <h1 class="time" id="dhurh-time"></h1>
+                </div>
+            </div>
+            <!--// CARD //-->
+
+            <!-- CARD 4-->
+            <div class="card">
+                <div class="header">
+                    <h1>العصر</h1>
+                </div>
+
+                <div class="body center" style="height: 80%;">
+                    <h1 class="time" id="aser-time"></h1>
+                </div>
+            </div>
+            <!--// CARD //-->
+
+            <!-- CARD 5-->
+            <div class="card">
+                <div class="header">
+                    <h1>المغرب</h1>
+                </div>
+
+                <div class="body center" style="height: 80%;">
+                    <h1 class="time" id="sunset-time"></h1>
+                </div>
+            </div>
+            <!--// CARD //-->
+
+            <!-- CARD 6-->
+            <div class="card">
+                <div class="header">
+                    <h1>العشاء</h1>
+                </div>
+
+                <div class="body center" style="height: 80%;">
+                    <h1 class="time" id="isah-time"></h1>
+                </div>
+            </div>
+            <!--// CARD //-->
+        </div>
+        <!--// PRAYER TIMINGS //-->
+
+        <!-- CHNGE CTIY SELECT -->
+        <div class="center" style="margin-top: 20px;">
+            <select name="" id="cities-select">
+
+            </select>
+        </div>
+        <!--// CHNGE CTIY SELECT //-->
+
+    </div>
+</body>
+
+
+<script src="./node_modules/axios/dist/axios.min.js"></script>
+<script>
+    let cities = [
+        { arabicName: "دمشق", name: "Damascus" },
+        { arabicName: "حلب", name: "Aleppo" },
+        { arabicName: "ادلب", name: "Idlib" },
+        { arabicName: "الحسكة", name: "Hasaka" },
+        { arabicName: "اللاذقية", name: "Latakia" },
+        { arabicName: "القنيطرة", name: "Quneitra" },
+        { arabicName: "الرقة", name: "Raqqa" },
+        { arabicName: "السويداء", name: "Suwayda" },
+        { arabicName: "درعا", name: "Daraa" },
+        { arabicName: "دير الزور", name: "Deir Ezzor" },
+        { arabicName: "حماة", name: "Hama" },
+        { arabicName: "ريف دمشق", name: "Damascus Countryside" },
+        { arabicName: "طرطوس", name: "Tartus" }
+    ]
+    for (let city of cities) {
+        const content = `
+            <option >${city.arabicName}</option>
+        `
+        document.getElementById("cities-select").innerHTML += content;
+    }
+
+    document.getElementById("cities-select").addEventListener("change", function () {
+        document.getElementById("city-name").innerHTML = this.value
+        let cityName = ""
+        for (let city of cities) {
+            if (city.arabicName == this.value) {
+                cityName = city.name
+            }
+        }
+
+        getPrayersTimingsOfCity(cityName)
+    })
+
+    function getPrayersTimingsOfCity(cityName) {
+
+        let params = {
+            country: "SY",
+            city: cityName
+        }
+
+        axios.get('http://api.aladhan.com/v1/timingsByCity', {
+            params: params
+        })
+            .then(function (response) {
+                const timings = response.data.data.timings
+                fillTimeForPrayer("fajr-time", timings.Fajr);
+                fillTimeForPrayer("sunrise-time", timings.Sunrise);
+                fillTimeForPrayer("dhurh-time", timings.Dhuhr);
+                fillTimeForPrayer("aser-time", timings.Asr);
+                fillTimeForPrayer("sunset-time", timings.Sunset);
+                fillTimeForPrayer("isah-time", timings.Isha);
+
+                const readableDate = response.data.data.date.readable
+                const weekDay = response.data.data.date.hijri.weekday.ar;
+                const date = weekDay + " " + readableDate
+                document.getElementById("date").innerHTML = date
+                console.log(readableDate + " " + weekDay);
+            })
+            .catch(function (error) {
+                console.log(error);
+            })
+            .then(function () {
+                // دائمًا يتم التنفيذ
+            });
+
+    }
+
+    getPrayersTimingsOfCity("Damascus");
+
+    function fillTimeForPrayer(id, time) {
+        document.getElementById(id).innerHTML = time;
+    }
+
+
+
+    function updateTime() {
+        let now = new Date();
+        let hours = now.getHours().toString().padStart(2, '0'); // تنسيق الساعات
+        let minutes = now.getMinutes().toString().padStart(2, '0'); // تنسيق الدقائق
+        let seconds = now.getSeconds().toString().padStart(2, '0'); // تنسيق الثواني
+        let timeString = `${hours}:${minutes}:${seconds}`;
+
+        document.getElementById("current-time").innerHTML = timeString;
+    }
+
+    // تشغيل العداد الزمني كل ثانية
+    setInterval(updateTime, 1000);
+
+    // تحديث الوقت فورًا عند تحميل الصفحة
+    updateTime();
+
+</script>
+
+</html>
